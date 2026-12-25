@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Estilo/Login.css">
+  <title>Login Barbearia</title>
+</head>
+<body>
+  <div class="login-container">
+    <form id="loginForm" class="loginForm">
+      <h1 class="titulo1">Login</h1>
+
+      <div class="input-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Senha:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <p id="login-mensagem" role="status"></p>
+
+      <div class="button-container">
+         <button class="Entrar" type="submit">Entrar</button>
+      </div>
+
+      <div class="button-container-recuperar">
+        esqueceu a senha? <a href="#" id="recuperar-senha">Clique aqui</a>
+      </div>
+    </form>
+  </div>
+</body>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="JS/firebase.js"></script>
+<script src="JS/Login.js"></script>
+</html>

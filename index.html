@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Barbearia Premium - Agende seu horário e conheça nossos serviços. Cortes de cabelo profissionais com atendimento de qualidade.">
+    <title>Barbearia Premium | Cortes Profissionais</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="Estilo/Style.css">
+    <link rel="stylesheet" href="Estilo/Breakpoints.css">
+</head>
+<body>
+
+    <!-- ==================== NOTICE BANNER ==================== -->
+    <div id="aviso-banner" class="aviso-banner" hidden>
+        <div class="aviso-banner__conteudo">
+            <i class="fa-solid fa-bullhorn aviso-banner__icone"></i>
+            <p id="aviso-texto" class="aviso-banner__texto"></p>
+            <button id="aviso-fechar" class="aviso-banner__fechar" aria-label="Fechar aviso">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== HEADER / HERO ==================== -->
+    <header class="hero" style="background-image: url('Imagem/Barbearia.jpg');">
+        <div class="hero__overlay"></div>
+        <div class="hero__conteudo">
+            <!-- Logo & Nome -->
+            <div class="hero__logo-area">
+                <div class="hero__logo-icone">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h1 class="hero__titulo">Barbearia Premium</h1>
+                <p class="hero__subtitulo">Estilo &amp; Tradição</p>
+            </div>
+
+            <!-- Status do Estabelecimento -->
+            <div class="hero__status-container">
+                <div id="status-indicador" class="status-indicador status-indicador--fechado">
+                    <span class="status-indicador__luz"></span>
+                    <span id="status-texto" class="status-indicador__texto">Fechado</span>
+                </div>
+
+                <div id="atividade-indicador" class="atividade-indicador">
+                    <i id="atividade-icone" class="fa-solid fa-chair atividade-indicador__icone"></i>
+                    <span id="atividade-texto" class="atividade-indicador__texto">Livre</span>
+                </div>
+            </div>
+
+            <!-- Horários de Funcionamento -->
+            <div class="hero__horarios">
+                <h2 class="hero__horarios-titulo">
+                    <i class="fa-regular fa-clock"></i> Horário de Funcionamento
+                </h2>
+                <div class="hero__horarios-grid">
+                    <div class="hero__horario-item">
+                        <span class="hero__horario-turno">
+                            <i class="fa-solid fa-sun"></i> Manhã
+                        </span>
+                        <span class="hero__horario-horas">
+                            <span id="horario-manha-abre">08:00</span> — <span id="horario-manha-fecha">12:00</span>
+                        </span>
+                    </div>
+                    <div class="hero__horario-item">
+                        <span class="hero__horario-turno">
+                            <i class="fa-solid fa-cloud-sun"></i> Tarde
+                        </span>
+                        <span class="hero__horario-horas">
+                            <span id="horario-tarde-abre">14:00</span> — <span id="horario-tarde-fecha">18:00</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#agendamento" class="hero__scroll-indicador" aria-label="Rolar para agendamento">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+
+        <!-- ========== SEÇÃO DE AGENDAMENTO ========== -->
+        <section id="agendamento" class="secao secao--agendamento">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <h2 class="secao__titulo">
+                        <i class="fa-regular fa-calendar-check"></i> Agende seu Horário
+                    </h2>
+                    <p class="secao__descricao">Escolha a data e o horário de sua preferência</p>
+                </div>
+
+                <!-- Seletor de Data -->
+                <div class="agendamento__data-picker">
+                    <label for="data-agendamento" class="agendamento__data-label">
+                        <i class="fa-regular fa-calendar"></i> Selecione a data:
+                    </label>
+                    <input type="date" id="data-agendamento" class="agendamento__data-input">
+                </div>
+
+                <!-- Grade de Horários -->
+                <div id="horarios-grid" class="horarios-grid">
+                    <!-- Slots gerados via JavaScript -->
+                </div>
+
+                <p id="horarios-mensagem" class="horarios-mensagem" hidden>
+                    <i class="fa-solid fa-info-circle"></i> Selecione uma data para ver os horários disponíveis.
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== MODAL DE CONFIRMAÇÃO ========== -->
+        <div id="modal-agendamento" class="modal" hidden>
+            <div class="modal__backdrop"></div>
+            <div class="modal__conteudo">
+                <button id="modal-fechar" class="modal__fechar" aria-label="Fechar modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="modal__icone-topo">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 class="modal__titulo">Confirmar Agendamento</h3>
+                <div class="modal__detalhes">
+                    <div class="modal__detalhe-item">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Data: <strong id="modal-data">--/--/----</strong></span>
+                    </div>
+                    <div class="modal__detalhe-item">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Horário: <strong id="modal-horario">--:--</strong></span>
+                    </div>
+                </div>
+                <a id="modal-whatsapp-btn" class="modal__btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i> Confirmar no WhatsApp
+                </a>
+                <p class="modal__aviso">Você será redirecionado para o WhatsApp para confirmar o agendamento.</p>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO DE PREÇO & PIX ========== -->
+        <section id="precos" class="secao secao--precos">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <h2 class="secao__titulo">
+                        <i class="fa-solid fa-tag"></i> Preço &amp; Pagamento
+                    </h2>
+                </div>
+
+                <div class="precos__grid">
+                    <!-- Card de Preço -->
+                    <div class="preco-card">
+                        <div class="preco-card__icone">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3 class="preco-card__servico">Corte</h3>
+                        <p class="preco-card__valor">
+                            R$ <span id="preco-corte-valor">35,00</span>
+                        </p>
+                        <p class="preco-card__descricao">Corte profissional com acabamento impecável</p>
+                    </div>
+
+                    <!-- Card PIX -->
+                    <div class="pix-card">
+                        <div class="pix-card__cabecalho">
+                            <i class="fa-brands fa-pix"></i>
+                            <h3 class="pix-card__titulo">Pague via PIX</h3>
+                        </div>
+
+                        <div class="pix-card__qrcode-area">
+                            <div id="qrcode-img" class="pix-card__qrcode-placeholder">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span>QR Code PIX</span>
+                            </div>
+                        </div>
+
+                        <div class="pix-card__chave-area">
+                            <label class="pix-card__chave-label">Chave PIX:</label>
+                            <div class="pix-card__chave-container">
+                                <span id="pix-key" class="pix-card__chave-texto">Nenhuma chave cadastrada</span>
+                                <button id="pix-copiar-btn" class="pix-card__copiar-btn" aria-label="Copiar chave PIX">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span class="pix-card__copiar-feedback">Copiado!</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SEÇÃO DE PRODUTOS ========== -->
+        <section id="produtos" class="secao secao--produtos">
+            <div class="container">
+                <div class="secao__cabecalho">
+                    <h2 class="secao__titulo">
+                        <i class="fa-solid fa-bag-shopping"></i> Produtos à Venda
+                    </h2>
+                    <p class="secao__descricao">Confira nossos produtos selecionados</p>
+                </div>
+
+                <div id="produtos-grid" class="produtos-grid">
+                    <!-- Cards de produtos gerados via JavaScript -->
+                </div>
+
+                <p id="produtos-vazio" class="produtos-vazio" hidden>
+                    <i class="fa-solid fa-box-open"></i> Nenhum produto disponível no momento.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__conteudo">
+                <!-- Info da Barbearia -->
+                <div class="footer__info">
+                    <div class="footer__logo">
+                        <i class="fa-solid fa-scissors"></i>
+                        <span>Barbearia Premium</span>
+                    </div>
+                    <p class="footer__descricao">Tradição, estilo e qualidade em cada corte.</p>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="footer__social">
+                    <h4 class="footer__social-titulo">Siga-nos</h4>
+                    <div class="footer__social-links">
+                        <a id="footer-whatsapp" href="#" class="footer__social-btn footer__social-btn--whatsapp" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <a id="footer-instagram" href="#" class="footer__social-btn footer__social-btn--instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a id="footer-facebook" href="#" class="footer__social-btn footer__social-btn--facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Link Admin -->
+                <div class="footer__admin">
+                    <a href="Login.html" class="footer__admin-link">
+                        <i class="fa-solid fa-lock"></i> Área do Barbeiro
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer__rodape">
+                <p>&copy; <span id="footer-ano">2024</span> Barbearia Premium. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a id="whatsapp-flutuante" href="#" class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-flutuante__tooltip">Fale conosco!</span>
+    </a>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+    <script src="JS/firebase.js"></script>
+    <script src="JS/script.js"></script>
+    <script src="JS/Botoes.js"></script>
+
+</body>
+</html>

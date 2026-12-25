@@ -1,0 +1,84 @@
+/* ============================================
+   BARBEARIA PREMIUM — BREAKPOINTS RESPONSIVOS
+   ============================================ */
+
+/* ── Tablets (1024px) ── */
+@media (max-width: 1024px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .hero__titulo { font-size: 2.6rem; }
+  .precos__grid { grid-template-columns: 1fr; }
+}
+
+/* ── Tablets pequenos (768px) ── */
+@media (max-width: 768px) {
+  .hero { min-height: 80vh; }
+  .hero__titulo { font-size: 2.2rem; letter-spacing: 2px; }
+  .hero__subtitulo { font-size: .8rem; letter-spacing: 3px; }
+  .hero__logo-icone { width: 56px; height: 56px; font-size: 1.4rem; }
+  .hero__horarios-grid { gap: 20px; }
+
+  .secao { padding: 60px 0; }
+  .secao__titulo { font-size: 1.7rem; }
+  .secao__cabecalho { margin-bottom: 36px; }
+
+  .horarios-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .produtos-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+  .modal__conteudo { padding: 28px; }
+  .preco-card__valor { font-size: 2.5rem; }
+
+  .admin-header-content { flex-direction: column; text-align: center; }
+  .admin-title { margin-right: 0; }
+  .admin-grid { gap: 18px; }
+  .agenda-controls { flex-direction: column; align-items: stretch; }
+  .agenda-acoes { justify-content: center; }
+
+  .footer__conteudo { flex-direction: column; text-align: center; }
+  .footer__social-links { justify-content: center; }
+}
+
+/* ── Celulares (480px) ── */
+@media (max-width: 480px) {
+  .hero { min-height: 70vh; }
+  .hero__titulo { font-size: 1.7rem; letter-spacing: 1px; }
+  .hero__subtitulo { font-size: .7rem; letter-spacing: 2px; }
+  .hero__logo-icone { width: 50px; height: 50px; font-size: 1.2rem; }
+  .hero__horarios { padding: 16px 18px; }
+  .hero__horarios-grid { gap: 14px; }
+  .hero__horario-horas { font-size: .9rem; }
+  .hero__scroll-indicador { margin-top: 20px; }
+
+  .secao { padding: 40px 0; }
+  .secao__titulo { font-size: 1.4rem; gap: 8px; }
+  .secao__titulo i { font-size: 1.1rem; }
+
+  .container { padding: 0 14px; }
+
+  .horarios-grid { grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 8px; }
+  .slot-horario { padding: 10px 6px; font-size: .9rem; }
+
+  .produtos-grid { grid-template-columns: 1fr; }
+
+  .pix-card__qrcode-placeholder { width: 160px; height: 160px; }
+  .preco-card__valor { font-size: 2rem; }
+
+  .modal__conteudo { padding: 24px 18px; border-radius: 16px; }
+  .modal__titulo { font-size: 1.2rem; }
+  .modal__btn-whatsapp { padding: 12px; font-size: 1rem; }
+
+  .whatsapp-flutuante { width: 50px; height: 50px; font-size: 22px; bottom: 16px; right: 16px; }
+  .whatsapp-flutuante__tooltip { display: none; }
+
+  .footer__social-btn { width: 40px; height: 40px; font-size: 1rem; }
+
+  .admin-grid { grid-template-columns: 1fr; }
+  .card-header { padding: 16px 18px; }
+  .card-header h2 { font-size: 1.05rem; }
+  .card-body { padding: 18px; }
+
+  .agenda-slots-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+  .produto-form-grid { grid-template-columns: 1fr; }
+  .btn-salvar { padding: 10px 18px; font-size: .9rem; }
+
+  .toast-notification { left: 14px; right: 14px; max-width: none; }
+}

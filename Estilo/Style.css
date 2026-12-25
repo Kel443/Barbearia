@@ -385,6 +385,18 @@ a:hover { color: var(--accent-hover); }
   cursor: pointer;
 }
 
+/* Nome e apelido do cliente */
+.agendamento__cliente {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+.agendamento__texto-input { cursor: text; }
+.agendamento__texto-input::placeholder { color: var(--text-muted); }
+
 /* Grade de horários */
 .horarios-grid {
   display: grid;
@@ -520,6 +532,8 @@ a:hover { color: var(--accent-hover); }
   color: var(--text-secondary);
   font-size: .95rem;
 }
+.modal__detalhe-item[hidden] { display: none; }
+.modal__detalhe-item strong { overflow-wrap: anywhere; }
 .modal__detalhe-item:last-child { border-bottom: none; }
 .modal__detalhe-item i { color: var(--accent); font-size: 1.1rem; width: 22px; text-align: center; }
 .modal__detalhe-item strong { color: var(--text-primary); }

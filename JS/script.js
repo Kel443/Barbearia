@@ -408,15 +408,37 @@ function abrirModal(data, hora) {
   const modal = document.getElementById('modal-agendamento');
   if (!modal) return;
 
+  // Dados do cliente (só vão na mensagem; "ocupados" é público e não os guarda)
+  const campoNome = document.getElementById('cliente-nome');
+  const nome = campoNome.value.trim();
+  const apelido = document.getElementById('cliente-apelido').value.trim();
+  if (!nome) {
+    showToast('Informe seu nome para agendar.', 'error');
+    campoNome.focus();
+    return;
+  }
+
   const dataFormatada = formatDateBR(data);
   const diaSemana = getDayOfWeek(data);
 
+  document.getElementById('modal-nome').textContent = nome;
+  document.getElementById('modal-apelido').textContent = apelido;
+  document.getElementById('modal-apelido-item').hidden = !apelido;
   document.getElementById('modal-data').textContent = `${dataFormatada} (${diaSemana})`;
   document.getElementById('modal-horario').textContent = hora;
 
   // WhatsApp link
   const wpNum = getData('whatsapp_numero');
-  const mensagem = `Olá! Gostaria de agendar um horário para o dia ${dataFormatada} às ${hora}. Aguardo confirmação!`;
+  const mensagem = [
+    'Olá! Gostaria de agendar um horário.',
+    '',
+    `Nome: ${nome}`,
+    ...(apelido ? [`Apelido: ${apelido}`] : []),
+    `Dia: ${dataFormatada} (${diaSemana})`,
+    `Horário: ${hora}`,
+    '',
+    'Aguardo confirmação!'
+  ].join('\n');
   const wpBtn = document.getElementById('modal-whatsapp-btn');
   if (wpBtn) {
     const link = wpNum ? `https://wa.me/${formatPhone(wpNum)}?text=${encodeURIComponent(mensagem)}` : '#';

@@ -99,7 +99,7 @@
                     <h2 class="secao__titulo">
                         <i class="fa-regular fa-calendar-check"></i> Agende seu Horário
                     </h2>
-                    <p class="secao__descricao">Escolha a data e o horário de sua preferência</p>
+                    <p class="secao__descricao">Escolha a data, informe seu nome e toque no horário de sua preferência</p>
                 </div>
 
                 <!-- Seletor de Data -->
@@ -108,6 +108,22 @@
                         <i class="fa-regular fa-calendar"></i> Selecione a data:
                     </label>
                     <input type="date" id="data-agendamento" class="agendamento__data-input">
+                </div>
+
+                <!-- Dados do Cliente -->
+                <div class="agendamento__cliente">
+                    <div>
+                        <label for="cliente-nome" class="agendamento__data-label">
+                            <i class="fa-regular fa-user"></i> Seu nome:
+                        </label>
+                        <input type="text" id="cliente-nome" class="agendamento__data-input agendamento__texto-input" placeholder="Ex.: João Silva" maxlength="60" autocomplete="name" required>
+                    </div>
+                    <div>
+                        <label for="cliente-apelido" class="agendamento__data-label">
+                            <i class="fa-regular fa-face-smile"></i> Apelido (opcional):
+                        </label>
+                        <input type="text" id="cliente-apelido" class="agendamento__data-input agendamento__texto-input" placeholder="Ex.: Joãozinho" maxlength="40" autocomplete="nickname">
+                    </div>
                 </div>
 
                 <!-- Grade de Horários -->
@@ -133,6 +149,14 @@
                 </div>
                 <h3 class="modal__titulo">Confirmar Agendamento</h3>
                 <div class="modal__detalhes">
+                    <div class="modal__detalhe-item">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Nome: <strong id="modal-nome"></strong></span>
+                    </div>
+                    <div class="modal__detalhe-item" id="modal-apelido-item">
+                        <i class="fa-regular fa-face-smile"></i>
+                        <span>Apelido: <strong id="modal-apelido"></strong></span>
+                    </div>
                     <div class="modal__detalhe-item">
                         <i class="fa-regular fa-calendar"></i>
                         <span>Data: <strong id="modal-data">--/--/----</strong></span>
